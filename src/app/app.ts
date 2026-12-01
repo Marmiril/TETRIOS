@@ -23,7 +23,8 @@ export class App implements OnInit, AfterViewInit {
     private animationFrameId: number | null = null;
 
     // Reference to the initial menu button for keyboard navigation.
-    private readonly startGameButton = viewChild.required<ElementRef<HTMLButtonElement>>('startGameButton');
+    // The main menu button may not exist when the menu is hidden.
+    private readonly startGameButton = viewChild<ElementRef<HTMLButtonElement>>('startGameButton');
     
     private readonly gameCanvas = viewChild.required<ElementRef<HTMLCanvasElement>>('gameCanvas');
     private readonly nextPieceCanvas  = viewChild.required<ElementRef<HTMLCanvasElement>>('nextPieceCanvas');
@@ -76,8 +77,8 @@ export class App implements OnInit, AfterViewInit {
 
         this.renderer = new CanvasRenderer(context); // Creamos el objeto encargado de dibujar y le entregamos el contexto gráfico.
          
-        // Set the initial keyboard focus on the main menu.
-        this.startGameButton().nativeElement.focus();
+        // Set the initial keyboard focus on the main menu. Focus the initial menu button when it exists.
+        this.startGameButton()?.nativeElement.focus();
 
         // Initialize an independent rendering context for the next-piece preview
         const nextCanvas = this.nextPieceCanvas().nativeElement;
