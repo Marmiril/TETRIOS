@@ -89,9 +89,6 @@ export class App implements OnInit, AfterViewInit {
         // Set the initial keyboard focus on the main menu. Focus the initial menu button when it exists.
         // this.startGameButton()?.nativeElement.focus();
 
-        // Find the index of the currently focused menu button.
-        const focusedIndex = this.menuButtons().findIndex(button => button.nativeElement === document.activeElement);
-
         // Initialize an independent rendering context for the next-piece preview
         const nextCanvas = this.nextPieceCanvas().nativeElement;
         const nextContext = nextCanvas.getContext('2d');
@@ -116,6 +113,29 @@ export class App implements OnInit, AfterViewInit {
 
     @HostListener('window:keydown', ['$event'])
     public onKeyDown(event: KeyboardEvent): void {
+
+        // HAndle keyboard navigation only in the main menu.
+        if (this.gameState() === AppState.MAIN_MENU &&
+            (event.code === 'ArrowUp' || event.code === 'ArrowDown')) {
+                event.preventDefault();
+
+                const buttons = this.menuButtons();
+
+                if (buttons.length === 0) { return; }
+
+                // Find the button that currently has keyboard focus
+                const focusedIndex = buttons.findIndex (
+                    button => button.nativeElement === document.activeElement
+                );
+
+                const direction = event.code === 'ArrowDown' ? 1 : -1;
+
+                // Wrap around when reaching either end of the menu.
+                const nextIndex = (focusedIndex + direction + buttons.length) % buttons.length;
+
+                buttons[nextIndex].nativeElement.focus();
+                return;
+            }
         this.inputSystem.handleKeyDown(event);
     }
 
