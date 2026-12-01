@@ -40,6 +40,7 @@ export class App implements OnInit, AfterViewInit {
     protected readonly playerInitials = signal('');
     protected readonly records = signal<ScoreRecord[]>([]);
     protected readonly activePieceColor = signal<string>('#00C8FF');
+    protected readonly selectedInitialIndex = signal(0); // Tracks the currently selected initial during high score entry.
     /*
     viewChild.required(): busca el elemento identificado mediante #gameCanvas en la plantilla y establece que debe existir.
     ElementRef: proporciona acceso al elemento HTML real.
