@@ -1,5 +1,5 @@
 
-import { Component, OnInit, HostListener, ElementRef, viewChild, AfterViewInit, signal } from '@angular/core';
+import { Component, OnInit, HostListener, ElementRef, viewChild, AfterViewInit, signal, afterRenderEffect, viewChildren } from '@angular/core';
 import { GameController } from './core/game-controller';
 import { InputSystem } from './input/input-system';
 import { CanvasRenderer } from './rendering/canvas-renderer';
@@ -25,7 +25,7 @@ export class App implements OnInit, AfterViewInit {
     // Reference to the initial menu button for keyboard navigation.
     // The main menu button may not exist when the menu is hidden.
     private readonly startGameButton = viewChild<ElementRef<HTMLButtonElement>>('startGameButton');
-    
+    private readonly menuButtons = viewChildren<ElementRef<HTMLButtonElement>>('menuButton');
     private readonly gameCanvas = viewChild.required<ElementRef<HTMLCanvasElement>>('gameCanvas');
     private readonly nextPieceCanvas  = viewChild.required<ElementRef<HTMLCanvasElement>>('nextPieceCanvas');
     private readonly scoreRepository = new ScoreRepository();
@@ -46,6 +46,15 @@ export class App implements OnInit, AfterViewInit {
     HTMLCanvasElement: especifica que ese elemento es un Canvas.
     private readonly: restringe el acceso a la propiedad y evita reasignarla.
     */
+
+    constructor() {
+        // Restore keyboard focus whenever the main menu button appears.
+        afterRenderEffect({
+            write: () => {
+                this.startGameButton()?.nativeElement.focus();
+            }
+        });
+    }
 
     ngOnInit(): void {
         this.controller = new GameController(
@@ -78,7 +87,10 @@ export class App implements OnInit, AfterViewInit {
         this.renderer = new CanvasRenderer(context); // Creamos el objeto encargado de dibujar y le entregamos el contexto gráfico.
          
         // Set the initial keyboard focus on the main menu. Focus the initial menu button when it exists.
-        this.startGameButton()?.nativeElement.focus();
+        // this.startGameButton()?.nativeElement.focus();
+
+        // Find the index of the currently focused menu button.
+        const focusedIndex = this.menuButtons().findIndex(button => button.nativeElement === document.activeElement);
 
         // Initialize an independent rendering context for the next-piece preview
         const nextCanvas = this.nextPieceCanvas().nativeElement;
