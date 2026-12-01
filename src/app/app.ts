@@ -51,12 +51,13 @@ export class App implements OnInit, AfterViewInit {
         // Restore keyboard focus whenever the main menu button appears.
         afterRenderEffect({
             write: () => {
-                this.startGameButton()?.nativeElement.focus();
+                this.menuButtons()[0]?.nativeElement.focus();
             }
         });
     }
 
     ngOnInit(): void {
+
         this.controller = new GameController(
             (score:  number)   => this.score    .set (score), 
             (level:  number)   => this.level    .set (level),
@@ -115,7 +116,9 @@ export class App implements OnInit, AfterViewInit {
     public onKeyDown(event: KeyboardEvent): void {
 
         // HAndle keyboard navigation only in the main menu.
-        if ((this.gameState() === AppState.MAIN_MENU || this.gameState() === AppState.PAUSED) &&
+        if ((this.gameState() === AppState.MAIN_MENU ||
+            this.gameState() === AppState.PAUSED || 
+            this.gameState() === AppState.GAME_OVER) &&
             (event.code === 'ArrowUp' || event.code === 'ArrowDown')) {
                 event.preventDefault();
 

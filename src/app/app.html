@@ -28,7 +28,7 @@
       @if (isMainMenu) {
       <div class="main-menu-overlay">
 
-        <button #menuButton (click)="startGame()">START GAME</button>
+        <button #menuButton #startGameButton (click)="startGame()">START GAME</button>
         <button #menuButton (click)="openRecords()">WALL OF FAME</button>
       </div>
       }
@@ -36,9 +36,9 @@
       @if (isPaused) {
       <div class="pause-overlay">
         <h2>PAUSED</h2>
-        <button (click)="resumeGame()">RESUME</button>
-        <button (click)="restartGame()">RESTART</button>
-        <button (click)="endGame()">ENDGAME</button>
+        <button #menuButton (click)="resumeGame()">RESUME</button>
+        <button #menuButton (click)="restartGame()">RESTART</button>
+        <button #menuButton (click)="endGame()">ENDGAME</button>
       </div>
       }
 
@@ -46,7 +46,7 @@
       <div class="game-over-overlay">
         <h2>GAME OVER</h2>
         <p>SCORE: {{ score() }}</p>
-        <button (click)="returnToMainMenu()">MAIN MENU</button>
+        <button #menuButton (click)="returnToMainMenu()">MAIN MENU</button>
       </div>
       }
 
@@ -92,8 +92,8 @@
 
           }
         </div>
-        <button type="button" (click)="saveRecord()">SAVE</button>
-        <button type="button" (click)="returnToMainMenu()">MAIN MENU</button>
+        <button #menuButton type="button" (click)="saveRecord()">SAVE</button>
+        <button #menuButton type="button" (click)="returnToMainMenu()">MAIN MENU</button>
       </div>
 
       }
@@ -126,7 +126,7 @@
             }
           </tbody>
         </table>
-        <button (click)="returnToMainMenu()">MAIN MENU</button>
+        <button #menuButton (click)="returnToMainMenu()">MAIN MENU</button>
       </div>
       }
 
