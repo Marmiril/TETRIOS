@@ -115,7 +115,7 @@ export class App implements OnInit, AfterViewInit {
     public onKeyDown(event: KeyboardEvent): void {
 
         // HAndle keyboard navigation only in the main menu.
-        if (this.gameState() === AppState.MAIN_MENU &&
+        if ((this.gameState() === AppState.MAIN_MENU || this.gameState() === AppState.PAUSED) &&
             (event.code === 'ArrowUp' || event.code === 'ArrowDown')) {
                 event.preventDefault();
 
