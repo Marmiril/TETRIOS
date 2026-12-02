@@ -74,7 +74,8 @@ export class App implements OnInit, AfterViewInit {
             (state:  AppState) => this.handleStateChanged(state),
             () => this.soundManager.play('rotate'),
             () => this.soundManager.play('drop'),
-            () => this.soundManager.play('move')
+            () => this.soundManager.play('move'),
+            () => this.soundManager.play('line')
         );
         this.inputSystem = new InputSystem(this.controller);
 
@@ -88,6 +89,7 @@ export class App implements OnInit, AfterViewInit {
         this.soundManager.load('rotate', 'sounds/rotate.wav');
         this.soundManager.load('drop', 'sounds/drop.wav');
         this.soundManager.load('move', 'sounds/move.wav');
+        this.soundManager.load('line', 'sounds/line.wav');
 
         console.log('Game state: ', session.state);
         console.log('Active pieces: ', session.activePieces);

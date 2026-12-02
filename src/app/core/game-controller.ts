@@ -44,7 +44,8 @@ export class GameController {
         private readonly onStateChanged: (state: AppState) => void = () => {},
         private readonly onPieceRotated: () => void = () => {},
         private readonly onHardDrop: () => void = () => {},
-        private readonly onMovedPiece: () => void = () => {}
+        private readonly onMovedPiece: () => void = () => {},
+        private readonly onLinesCleared: () => void = () => {}
     ) {
         this.session = new GameSession();
         this.pieceBag = new PieceBag();
@@ -402,6 +403,8 @@ export class GameController {
 
         if (clearedRows > 0) {
             this.onScoreChanged(this.session.score); 
+            // Notify listeners after completed rows been cleared
+            this.onLinesCleared();
 
             if (this.session.lines >= MAX_LEVEL * 10) {
                 this.endGame(AppState.VICTORY);
