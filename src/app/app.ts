@@ -129,6 +129,18 @@ export class App implements OnInit, AfterViewInit {
             return;
         }
 
+        if (this.hasHighScore() && (event.code === 'ArrowUp' || event.code === 'ArrowDown')) {
+
+            event.preventDefault();
+
+            // Determine the directiosn of the letter change
+            const direction: -1 | 1 = event.code === 'ArrowUp' ? 1 : -1;
+
+            // Change the currently selected initial
+            this.changeInitial(this.selectedInitialsIndex(), direction);
+            return;
+        }
+
 
         // HAndle keyboard navigation only in the main menu.
         if ((this.gameState() === AppState.MAIN_MENU ||
