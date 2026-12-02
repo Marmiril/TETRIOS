@@ -115,6 +115,20 @@ export class App implements OnInit, AfterViewInit {
 
     @HostListener('window:keydown', ['$event'])
     public onKeyDown(event: KeyboardEvent): void {
+        // Handle the initials score when its isHighScore
+        if (this.hasHighScore() && (event.code === 'ArrowLeft' || event.code === 'ArrowRight')) {
+            event.preventDefault();
+
+            // Determine the directin of horizontal navigation
+            const direction = event.code === 'ArrowRight' ? 1 : -1;
+
+            // Move the selection circularly between the three initials.
+            const nextIndex = (this.selectedInitialsIndex() + direction + 3) % 3;
+
+            this.selectedInitialsIndex.set(nextIndex);
+            return;
+        }
+
 
         // HAndle keyboard navigation only in the main menu.
         if ((this.gameState() === AppState.MAIN_MENU ||
