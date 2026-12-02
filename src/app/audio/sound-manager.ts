@@ -20,5 +20,13 @@ export class SoundManager {
         
         audio.play().catch(error => { console.warn(`Could not play sound: ${name}`, error); });
     }
+
+    // Stops a registered sound and resets its playback position
+    public stop(name: string): void {
+        const audio = this.sounds.get(name);
+        if (!audio) return;
+        audio.pause();
+        audio.currentTime = 0;
+    }
 }
 
