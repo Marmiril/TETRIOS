@@ -252,6 +252,13 @@
     align-items: center;
     gap: 0.35rem;
 }
+/* Highlight the currently selected initial */
+.initial-slot.selected .initial-letter {
+    color: #00c8ff;
+    text-shadow: 
+        0 0 10px #00c8ff,
+        0 0 20px #00c8ff;
+}
 
 /* Highlight the selected initial. */
 .initial-letter {
