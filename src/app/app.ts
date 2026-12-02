@@ -247,6 +247,11 @@ export class App implements OnInit, AfterViewInit {
         const previousState = this.gameState();
         this.gameState.set(state);
 
+        // Stop victory music when leaving the victory screen
+        if (previousState === AppState.VICTORY && state !== AppState.VICTORY) {
+            this.soundManager.stop('victory');
+        }
+
         // Only completed games qualify for the ranking
         if (state === AppState.GAME_OVER || state === AppState.VICTORY) {
             const session = this.controller.getSession();
