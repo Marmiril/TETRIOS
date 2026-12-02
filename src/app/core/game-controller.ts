@@ -16,6 +16,8 @@ import { RotationSystem } from '../logic/rotation-system';
 import { GameSession } from '../models/game-session';
 import { Piece } from '../models/piece';
 
+
+
 export class GameController {
 
     private session: GameSession;
@@ -39,7 +41,9 @@ export class GameController {
         private readonly onLevelChanged: (level: number) => void,
         private readonly onLinesChanged: (lines: number) => void,
         private readonly onPieceSpawned: (piece: number) => void,
-        private readonly onStateChanged: (state: AppState) => void = () => {}
+        private readonly onStateChanged: (state: AppState) => void = () => {},
+        private readonly onPieceRotated: () => void = () => {},
+        private readonly onHardDrop: () => void = () => {}
     ) {
         this.session = new GameSession();
         this.pieceBag = new PieceBag();
@@ -213,6 +217,9 @@ export class GameController {
         );
 
         this.updateLockDelay(piece, rotated);
+
+        // Notify listeeners only after a successful rottaion
+        if (rotated) { this.onPieceRotated(); }
         return rotated;
     }
 
@@ -240,7 +247,8 @@ export class GameController {
 
         this.session.score += droppedCells * 2;
         this.onScoreChanged(this.session.score);
-
+        // Notify listeners before locking the dropped piece
+        this.onHardDrop();
         this.lockActivePiece();
 
     }

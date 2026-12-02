@@ -72,6 +72,8 @@ export class App implements OnInit, AfterViewInit {
                 if (activePiece) { this.activePieceColor.set(activePiece.color)};
             },
             (state:  AppState) => this.handleStateChanged(state),
+            () => this.soundManager.play('rotate'),
+            () => this.soundManager.play('drop')
         );
         this.inputSystem = new InputSystem(this.controller);
 
@@ -82,6 +84,8 @@ export class App implements OnInit, AfterViewInit {
         this.soundManager.load('victory', 'sounds/victory.mp3');
         this.soundManager.load('game-over', 'sounds/game_over.wav');
         this.soundManager.load('pause', 'sounds/pause.wav');
+        this.soundManager.load('rotate', 'sounds/rotate.wav');
+        this.soundManager.load('drop', 'sounds/drop.wav');
 
         console.log('Game state: ', session.state);
         console.log('Active pieces: ', session.activePieces);
