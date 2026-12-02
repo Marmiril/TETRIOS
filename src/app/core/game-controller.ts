@@ -43,7 +43,8 @@ export class GameController {
         private readonly onPieceSpawned: (piece: number) => void,
         private readonly onStateChanged: (state: AppState) => void = () => {},
         private readonly onPieceRotated: () => void = () => {},
-        private readonly onHardDrop: () => void = () => {}
+        private readonly onHardDrop: () => void = () => {},
+        private readonly onMovedPiece: () => void = () => {}
     ) {
         this.session = new GameSession();
         this.pieceBag = new PieceBag();
@@ -169,6 +170,8 @@ export class GameController {
             );
 
             this.updateLockDelay(piece, moved && deltaX !== 0);
+            // Notifiy listeners only after a successful horizontal movement
+            if (moved && deltaX !== 0) { this.onMovedPiece(); }
             return moved;
     }
 
