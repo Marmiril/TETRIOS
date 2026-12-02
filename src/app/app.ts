@@ -6,6 +6,7 @@ import { CanvasRenderer } from './rendering/canvas-renderer';
 import { AppState } from './config/enum';
 import { ScoreRepository } from './repository/score-repository';
 import { ScoreRecord } from './models/score-records';
+import { SoundManager } from './audio/sound-manager';
 
 
 @Component({
@@ -29,6 +30,7 @@ export class App implements OnInit, AfterViewInit {
     private readonly gameCanvas = viewChild.required<ElementRef<HTMLCanvasElement>>('gameCanvas');
     private readonly nextPieceCanvas  = viewChild.required<ElementRef<HTMLCanvasElement>>('nextPieceCanvas');
     private readonly scoreRepository = new ScoreRepository();
+    private readonly soundManager = new SoundManager();
     
     // Indicates whether the completed game qualifies for the ranking
     protected readonly hasHighScore = signal(false);
@@ -75,6 +77,9 @@ export class App implements OnInit, AfterViewInit {
 
         const session = this.controller.getSession();
 
+        // SOUNDS
+        this.soundManager.load('start', 'sounds/start.wav');
+        this.soundManager.load('victory', 'sounds/victory.mp3');
 
         console.log('Game state: ', session.state);
         console.log('Active pieces: ', session.activePieces);
@@ -202,7 +207,10 @@ export class App implements OnInit, AfterViewInit {
 
     protected returnToMainMenu(): void { this.controller.returnToMainMenu(); }
 
-    protected startGame(): void { this.controller.startGame(); }
+    protected startGame(): void {
+        this.controller.startGame(); 
+        this.soundManager.play('start');
+    }
 
     protected resumeGame(): void { this.controller.resumeGame(); }
 
