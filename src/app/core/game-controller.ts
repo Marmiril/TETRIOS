@@ -45,7 +45,8 @@ export class GameController {
         private readonly onPieceRotated: () => void = () => {},
         private readonly onHardDrop: () => void = () => {},
         private readonly onMovedPiece: () => void = () => {},
-        private readonly onLinesCleared: () => void = () => {}
+        private readonly onLinesCleared: () => void = () => {},
+        private readonly onSoftMoved: () => void = () => {}
     ) {
         this.session = new GameSession();
         this.pieceBag = new PieceBag();
@@ -230,7 +231,9 @@ export class GameController {
     public softDrop(): void {
         const moved = this.moveActivePiece(0, 1);
         if (!moved) { return; }
+        
         this.session.score += 1;
+        this.onSoftMoved();
         this.onScoreChanged(this.session.score);
     }
 

@@ -75,7 +75,8 @@ export class App implements OnInit, AfterViewInit {
             () => this.soundManager.play('rotate'),
             () => this.soundManager.play('drop'),
             () => this.soundManager.play('move'),
-            () => this.soundManager.play('line')
+            () => this.soundManager.play('line'),
+            () => this.soundManager.play('soft')
         );
         this.inputSystem = new InputSystem(this.controller);
 
@@ -90,6 +91,9 @@ export class App implements OnInit, AfterViewInit {
         this.soundManager.load('drop', 'sounds/drop.wav');
         this.soundManager.load('move', 'sounds/move.wav');
         this.soundManager.load('line', 'sounds/line.wav');
+        this.soundManager.load('navigate', 'sounds/navigate.wav');
+        this.soundManager.load('soft', 'sounds/soft.wav');
+
 
         console.log('Game state: ', session.state);
         console.log('Active pieces: ', session.activePieces);
@@ -179,6 +183,9 @@ export class App implements OnInit, AfterViewInit {
                 const nextIndex = (focusedIndex + direction + buttons.length) % buttons.length;
 
                 buttons[nextIndex].nativeElement.focus();
+                // Play the navigation sound only when th selected button changes
+                if (nextIndex !== focusedIndex) { this.soundManager.play('navigate'); }
+
                 return;
             }
         this.inputSystem.handleKeyDown(event);
