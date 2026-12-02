@@ -74,7 +74,7 @@
 
         <div class="initials-selector">
           @for (letter of playerInitials().split(''); track $index) {
-          <div class="initial-slot">
+          <div class="initial-slot" [class.selected]="selectedInitialsIndex() === $index">
 
             <button type="button" (click)="changeInitial($index, 1)" [attr.aria-label]="'Next letter ' + ($index + 1)">
               ▲
@@ -88,7 +88,6 @@
             </button>
 
           </div>
-
 
           }
         </div>
