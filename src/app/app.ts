@@ -80,6 +80,8 @@ export class App implements OnInit, AfterViewInit {
         // SOUNDS
         this.soundManager.load('start', 'sounds/start.wav');
         this.soundManager.load('victory', 'sounds/victory.mp3');
+        this.soundManager.load('game-over', 'sounds/game_over.wav');
+        this.soundManager.load('pause', 'sounds/pause.wav');
 
         console.log('Game state: ', session.state);
         console.log('Active pieces: ', session.activePieces);
@@ -212,7 +214,9 @@ export class App implements OnInit, AfterViewInit {
         this.soundManager.play('start');
     }
 
-    protected resumeGame(): void { this.controller.resumeGame(); }
+    protected resumeGame(): void { 
+        this.controller.resumeGame();
+    }
 
     protected openRecords(): void {
         // Retrieve the latest ranking before openin the records screen
@@ -230,6 +234,9 @@ export class App implements OnInit, AfterViewInit {
     }
 
     protected handleStateChanged(state: AppState): void {
+        
+        // Preserve the previous state before updating it
+        const previousState = this.gameState();
         this.gameState.set(state);
 
         // Only completed games qualify for the ranking
@@ -242,6 +249,24 @@ export class App implements OnInit, AfterViewInit {
             this.hasHighScore.set(false);
         }
 
+        // Manage sounds
+
+        switch(state) {
+            case AppState.VICTORY:
+                this.soundManager.play('victory');
+                break;
+            case AppState.GAME_OVER:
+                this.soundManager.play('game-over');
+                break;
+            case AppState.PAUSED:
+                this.soundManager.play('pause');
+                break;
+            case AppState.PLAYING:
+                if (previousState === AppState.PAUSED) {
+                this.soundManager.play('pause');
+                }
+                break;
+        }
     }
 
     protected saveRecord(): void {
