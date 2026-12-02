@@ -141,6 +141,7 @@
     animation: neon-border-pulse 3s ease-in-out infinite;
 }
 
+
 .main-menu-overlay {--neon-color: #00C8FF;}
 .main-menu-overlay button{--neon-color: #96640A;}
 .pause-overlay {--neon-color:#00C8FF;}
@@ -210,7 +211,7 @@
 
 /* Individual ranking cells */
 .records-table td {
-    padding: 0.45rem 0.15rem;
+    padding: 0.35rem 0.15rem;
     border-bottom: 1px solid #333;
 }
 
